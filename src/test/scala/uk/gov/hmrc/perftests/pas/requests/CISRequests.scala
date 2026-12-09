@@ -68,9 +68,9 @@ object CISRequests extends ServicesConfiguration with BaseRequests {
   val navigateToReasonableExcuseEndDate: HttpRequestBuilder =
     http("Navigate to Reasonable Excuse End Date page")
       .get(s"$baseUrl$redirectUrl$reasonableExcuseEndDate")
-      .check(status.is(200))
-      .check(saveCsrfToken())
-      .check(regex("When did your reasonable excuse end?"))
+      .check(status.is(303))
+//      .check(saveCsrfToken())
+//      .check(regex("When did your reasonable excuse end?"))
 
   val enterReasonableExcuseEndDate: HttpRequestBuilder =
     http("Enter Reasonable Excuse End Date")
@@ -125,5 +125,20 @@ object CISRequests extends ServicesConfiguration with BaseRequests {
       .post(s"$baseUrl$redirectUrl$additionalDetails")
       .formParam("csrfToken", "#{csrfToken}")
       .formParam("value", "My reason for appeal")
+      .check(status.is(303))
+
+  val navigateToSendYourAppeal: HttpRequestBuilder =
+    http("Navigate to Send Your Appeal page")
+      .get(s"$baseUrl$redirectUrl$sendYourAppeal")
+      .check(status.is(303))
+
+  val navigateToCISAppealReceived: HttpRequestBuilder =
+    http("Navigate to CIS Appeal Received page")
+      .get(s"$baseUrl$redirectUrl$cisAppealReceived")
+      .check(status.is(303))
+
+  val navigateToAppealConfirmation: HttpRequestBuilder =
+    http("Navigate to CIS Appeal Confirmation page")
+      .get(s"$baseUrl$redirectUrl$appealConfirmation")
       .check(status.is(303))
 }

@@ -29,13 +29,16 @@ trait BaseRequests extends ServicesConfiguration {
   val redirectUrl: String                 = "/cis-paye-penalties-and-appeals"
 
   val cisAppealablePenalties: String      = "/appealable-penalties?page=1"
-  val cisBeforeYouStart: String           = "/before-you-start/100001"
+  val cisBeforeYouStart: String           = "/before-you-start/100000001"
   val cisWhyYouAreAppealing: String       = "/why-you-are-appealing"
   val excuseEndDateKnown: String          = "/excuse-end-date-known"
   val reasonableExcuseEndDate: String     = "/reasonable-excuse-end-date"
   val cisContractorEndDate: String        = "/cis-contractor-end-date"
   val whenDidYouFileTheReturn: String     = "/when-did-you-file-the-return"
   val additionalDetails: String           = "/additional-details"
+  val sendYourAppeal: String              = "/send-your-appeal"
+  val cisAppealReceived: String           = "/cis-appeal-recieved"
+  val appealConfirmation: String          = "/appeal-confirmation"
 
   val authLoginStub: String               = baseUrlFor("auth-login-stub")
   val authLoginStubUrl                    = s"$authLoginStub/auth-login-stub/gg-sign-in"

@@ -39,6 +39,9 @@ trait CISSimulation extends PerformanceTestRunner with BaseRequests {
     navigateToWhenDidYouFileTheReturn,
     enterWhenDidYouFileTheReturn,
     navigateToAdditionalDetails,
-    enterAdditionalDetails
+    enterAdditionalDetails,
+    navigateToSendYourAppeal,
+    navigateToCISAppealReceived,
+    navigateToAppealConfirmation
   )
 }
